@@ -9,8 +9,9 @@ namespace XRGarden
     /// <summary>
     /// The garden's rules, independent of any scene: which plant grows on which spot, and in which stage.
     /// Spots form a grid of <see cref="Columns"/> × <see cref="Rows"/>; each scene decides where a spot is.
-    /// One static instance holds the garden. It is saved after every change and restored on the next app start;
-    /// the very first start begins with three starter plants (see <see cref="SowStarters"/>).
+    /// One static instance is shared by the Shared Space and the Full Space scene, so the garden survives
+    /// the switch. It is saved after every change and restored on the next app start; the very first start
+    /// begins with three starter plants (see <see cref="SowStarters"/>).
     /// </summary>
     public class GardenCycle
     {

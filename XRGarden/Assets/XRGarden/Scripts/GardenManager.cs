@@ -5,23 +5,29 @@ using UnityEngine;
 namespace XRGarden
 {
     /// <summary>
-    /// Shows the garden of <see cref="GardenCycle"/> in this scene. Every grid spot gets a place inside the
-    /// planter bed. The rules live in GardenCycle; this class only creates, updates and removes the plant visuals.
+    /// Shows the garden of <see cref="GardenCycle"/> in this scene. Every grid spot gets a place: inside the
+    /// planter bed (Shared Space) or in a ring around the user (Full Space). The rules live in GardenCycle;
+    /// this class only creates, updates and removes the plant visuals.
     /// Visuals are created in Start/Update, never Awake – instantiating in Awake crashes PICO Spatial.
     /// </summary>
     public class GardenManager : MonoBehaviour
     {
+        public enum Layout { Bed, Ring }
+
         [Header("Plants")]
         public List<PlantDefinition> plants = new List<PlantDefinition>();
         [Tooltip("Stage 0 for every plant: the freshly sown seed mound.")]
         public GameObject seedPrefab;
         public float seedScale = 1f;
 
-        [Header("Spots")]
+        [Header("Spots (same grid in both scenes)")]
         public int columns = 3;
         public int rows = 4;
-        [Tooltip("Local XZ size of the planting area, centred on the plant parent.")]
+        public Layout layout = Layout.Bed;
+        [Tooltip("Bed: local XZ size of the planting area, centred on the plant parent.")]
         public Vector2 bedSize = new Vector2(0.45f, 0.45f);
+        [Tooltip("Ring: min/max distance from the plant parent.")]
+        public Vector2 ringRadius = new Vector2(1.5f, 4f);
         [Tooltip("Random offset of each spot, as a fraction of the spot spacing – the bed looks less like a grid.")]
         [Range(0f, 0.45f)] public float jitter = 0.2f;
 
@@ -38,7 +44,7 @@ namespace XRGarden
             if (plantParent == null) plantParent = transform;
             m_Cycle = GardenCycle.GetOrCreate(columns, rows);
             m_Cycle.Changed += OnCycleChanged;
-            Sync(false); // the starter plants appear without animation
+            Sync(false); // the garden coming from the other scene appears as it is
         }
 
         void OnDestroy()
@@ -115,13 +121,20 @@ namespace XRGarden
         Vector3 SpotPosition(int spot)
         {
             int col = spot % columns, row = spot / columns;
-            var rng = new System.Random(spot * 7919 + 17); // same offset for a spot every time
+            var rng = new System.Random(spot * 7919 + 17); // same offset for a spot every time, in both scenes
             float jx = ((float)rng.NextDouble() - 0.5f) * 2f * jitter;
             float jz = ((float)rng.NextDouble() - 0.5f) * 2f * jitter;
 
-            float cellX = bedSize.x / columns, cellZ = bedSize.y / rows;
-            return new Vector3((col + 0.5f + jx) * cellX - bedSize.x * 0.5f, 0f,
-                               (row + 0.5f + jz) * cellZ - bedSize.y * 0.5f);
+            if (layout == Layout.Bed)
+            {
+                float cellX = bedSize.x / columns, cellZ = bedSize.y / rows;
+                return new Vector3((col + 0.5f + jx) * cellX - bedSize.x * 0.5f, 0f,
+                                   (row + 0.5f + jz) * cellZ - bedSize.y * 0.5f);
+            }
+
+            float angle = (spot + 0.5f + jx) / (columns * rows) * Mathf.PI * 2f;
+            float radius = Mathf.Lerp(ringRadius.x, ringRadius.y, (row + 0.5f + jz) / rows);
+            return new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
         }
     }
 }
