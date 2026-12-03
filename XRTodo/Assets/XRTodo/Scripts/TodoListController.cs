@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,10 +10,12 @@ namespace XRTodo
     /// <summary>
     /// Paged to-do list with two views: "Open" (tasks still to do) and "Completed". New tasks are entered via
     /// the system keyboard (Unity TouchScreenKeyboard → Android IME), get a difficulty (1–3) and are appended.
+    /// A task marked done stays green in the Open view for a moment, then moves to Completed.
     /// PICO Spatial does not clip UI masks, so instead of a ScrollRect only the rows of the current page are
     /// active; ▲/▼ switch pages. Image.color changes are not synced at runtime either, so selected/disabled
     /// states are coloured layers that get shown or hidden.
-    /// Three sample tasks are created on start.
+    /// The list is saved in PlayerPrefs after every change and restored on start; the very first start creates
+    /// three sample tasks.
     /// </summary>
     public class TodoListController : MonoBehaviour
     {
@@ -45,8 +49,11 @@ namespace XRTodo
         [Header("Look")]
         public Color placeholderColor = new Color(0.6f, 0.6f, 0.6f);
         public string placeholder = "Tap here to type a new task …";
+        [Tooltip("Seconds a task stays green in the Open view before it moves to Completed.")]
+        public float doneHideDelay = 1.2f;
 
         readonly List<TaskRow> m_Rows = new List<TaskRow>();
+        readonly HashSet<TaskRow> m_Leaving = new HashSet<TaskRow>(); // done, still shown green in the Open view
         TouchScreenKeyboard m_Keyboard;
         string m_PendingName = "";
         int m_Difficulty = 1;
@@ -54,11 +61,19 @@ namespace XRTodo
         View m_View = View.Open;
         int m_Page;
 
+        const string SaveKey = "XRTodo.Tasks";
+
+        [Serializable] class SavedTask { public string id; public string title; public int difficulty; public bool done; public long doneAt; }
+        [Serializable] class SavedList { public int nextId; public List<SavedTask> tasks = new List<SavedTask>(); }
+
         void Start()
         {
-            AddTask("Buy groceries", 1);
-            AddTask("Clean the flat", 2);
-            AddTask("Do the taxes", 3);
+            if (!Load())
+            {
+                AddTask("Buy groceries", 1);
+                AddTask("Clean the flat", 2);
+                AddTask("Do the taxes", 3);
+            }
             SetDifficulty(1);
             RefreshNameDisplay();
             ShowView((int)View.Open);
@@ -129,18 +144,79 @@ namespace XRTodo
 
         public TaskRow AddTask(string title, int difficulty)
         {
-            var row = Instantiate(rowPrefab, listArea);
-            row.name = "Task_" + m_NextId;
-            row.Init("t" + m_NextId++, title, difficulty);
-            m_Rows.Add(row);
+            var row = CreateRow("t" + m_NextId++, title, difficulty);
+            Save();
             ShowPage(m_Page); // place the new row (inactive if it is on another page)
             return row;
         }
 
-        /// <summary>Rows of the current view. Nothing can be completed yet, so Completed stays empty.</summary>
+        TaskRow CreateRow(string id, string title, int difficulty)
+        {
+            var row = Instantiate(rowPrefab, listArea);
+            row.name = "Task_" + id;
+            row.Init(id, title, difficulty);
+            row.Completed += OnCompleted;
+            m_Rows.Add(row);
+            return row;
+        }
+
+        void OnCompleted(TaskRow row)
+        {
+            Save();
+            m_Leaving.Add(row);
+            ShowPage(m_Page); // counts change now; the green row stays a moment …
+            StartCoroutine(LeaveOpenView(row));
+        }
+
+        // Saved after every change, not on quit: the system can close the app at any time – PICO closes all
+        // other apps when one of them enters Full Space.
+        void Save()
+        {
+            var list = new SavedList { nextId = m_NextId };
+            foreach (var r in m_Rows)
+                list.tasks.Add(new SavedTask { id = r.Id, title = r.Title, difficulty = r.Difficulty, done = r.Done, doneAt = r.DoneAt });
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(list));
+            PlayerPrefs.Save();
+        }
+
+        bool Load()
+        {
+            string json = PlayerPrefs.GetString(SaveKey, "");
+            if (json.Length == 0) return false;
+            var list = JsonUtility.FromJson<SavedList>(json);
+            foreach (var t in list.tasks)
+            {
+                var row = CreateRow(t.id, t.title, t.difficulty);
+                if (t.done) row.RestoreDone(t.doneAt); // not sent to XRGarden again
+            }
+            m_NextId = list.nextId;
+            Debug.Log("[XRTodo] restored " + list.tasks.Count + " tasks");
+            return true;
+        }
+
+        /// <summary>Starts over with the sample tasks next time (for recordings; on the headset: clear the app data).</summary>
+        [ContextMenu("Clear saved tasks")]
+        void ClearSaved()
+        {
+            PlayerPrefs.DeleteKey(SaveKey);
+            PlayerPrefs.Save();
+            Debug.Log("[XRTodo] saved tasks cleared");
+        }
+
+        // … then it leaves the Open view; ShowPage clamps to the last page that still has tasks.
+        IEnumerator LeaveOpenView(TaskRow row)
+        {
+            yield return new WaitForSeconds(doneHideDelay);
+            m_Leaving.Remove(row);
+            ShowPage(m_Page);
+        }
+
+        /// <summary>Rows of the current view: Open = not done (plus tasks done a moment ago), Completed = newest first.</summary>
         List<TaskRow> VisibleRows()
         {
-            return m_View == View.Completed ? new List<TaskRow>() : m_Rows.ToList();
+            if (m_View == View.Completed)
+                return m_Rows.Where(r => r.Done).OrderByDescending(r => r.DoneAt).ToList();
+            return m_Rows.Where(r => !r.Done || m_Leaving.Contains(r)).ToList();
         }
 
         void ShowPage(int page)
@@ -172,8 +248,9 @@ namespace XRTodo
 
         void RefreshTabs()
         {
-            if (openTabLabel != null) openTabLabel.Text = "Open  " + m_Rows.Count;
-            if (completedTabLabel != null) completedTabLabel.Text = "Completed  0";
+            int done = m_Rows.Count(r => r.Done);
+            if (openTabLabel != null) openTabLabel.Text = "Open  " + (m_Rows.Count - done);
+            if (completedTabLabel != null) completedTabLabel.Text = "Completed  " + done;
             if (openTabSelected != null) openTabSelected.SetActive(m_View == View.Open);
             if (completedTabSelected != null) completedTabSelected.SetActive(m_View == View.Completed);
         }

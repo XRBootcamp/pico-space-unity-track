@@ -51,6 +51,8 @@ public static class XRTodoSceneBuilder
     static readonly Color XriPanel = new Color(0.09411765f, 0.09411765f, 0.09411765f, 0.92f);
     static readonly Color XriSeparator = new Color(0.9411765f, 0.9411765f, 0.9411765f, 0.5f);
     static readonly Color FieldColor = new Color(0.12f, 0.12f, 0.12f);
+    static readonly Color DoneCardColor = new Color(0.14f, 0.3f, 0.18f);
+    static readonly Color OffColor = new Color(0.3f, 0.3f, 0.3f);
     static readonly Color PagerOffColor = new Color(0.11f, 0.11f, 0.11f);
     static readonly Color SubtleText = new Color(0.78f, 0.82f, 0.88f);
     static readonly Color StarColor = new Color(0.98f, 0.78f, 0.25f);
@@ -101,11 +103,15 @@ public static class XRTodoSceneBuilder
         var stars = NativeText(row, "Stars", "★", 26, TextJustification.Center,
             new Vector3(InnerWidth * 0.5f - 0.02f - doneWidth - 0.075f, 0f, TextZ));
         stars.TextColor = StarColor;
-        XriButton(row, "DoneBtn", "Done", Right, new Vector2(-0.02f, 0f), new Vector2(doneWidth, 0.06f), XriBlue, 24);
+        var done = XriButton(row, "DoneBtn", "Done", Right, new Vector2(-0.02f, 0f), new Vector2(doneWidth, 0.06f), XriBlue, 24);
 
         var comp = row.AddComponent<TaskRow>();
         comp.titleText = title;
         comp.starsText = stars;
+        comp.doneLabel = done.GetComponentInChildren<SpatialAdapterNativeText>();
+        comp.doneButton = done;
+        comp.doneCard = Overlay(row, "DoneCard", DoneCardColor, siblingIndex: 1); // right above the card, below the texts
+        comp.doneButtonOff = Overlay(done.gameObject, "Off", OffColor);
 
         var prefab = PrefabUtility.SaveAsPrefabAsset(row, RowPrefabPath);
         Object.DestroyImmediate(row);
