@@ -1,0 +1,25 @@
+# Repo root. Each Unity project folder has its own .gitignore for Library/, Builds/ etc.
+
+# IDE / OS
+*.csproj
+*.sln
+*.slnx
+.vscode/
+.idea/
+.DS_Store
+._*
+
+# Build outputs
+*.apk
+*.aab
+
+# Machine-specific agent/tool files, in any folder (participants run `pico-cli setup` themselves)
+.claude/
+CLAUDE.md
+PICO-UNITY-AGENTIC-TOOLS.AGENTS.md
+.mcp.json
+.pico-env.json
+
+# Only README.md is tracked at the root
+/*.md
+!/README.md

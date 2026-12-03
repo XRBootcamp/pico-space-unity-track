@@ -1,0 +1,10 @@
+{
+  "project_name": "XRTodo",
+  "sdk": "spatial",
+  "unity_version": "6000.3.24f1",
+  "platform": "android",
+  "devices": [
+    "pico swan"
+  ],
+  "business_type": "toC"
+}

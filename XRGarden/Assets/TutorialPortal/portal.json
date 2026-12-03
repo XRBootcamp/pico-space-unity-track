@@ -1,0 +1,16 @@
+{
+    "windowTitle": "Tutorial Portal",
+    "startTitle": "XRGarden",
+    "startParagraphs": [
+        "The garden app of week 1 (PICO Spatial). Its plants grow with every task you finish in XRTodo.",
+        "Assets: import the plant models once. They are free models from polyfork.dev and not part of the repository (licence).",
+        "Patch for Unity 6.6: only needed if you open the project with Unity 6000.5 or newer. PICO officially supports Unity 6000.3 LTS."
+    ],
+    "patchParagraphs": [
+        "PICO officially supports Unity 6000.3 LTS.",
+        "Since Unity 6000.5, Object.GetInstanceID() and SerializedProperty.objectReferenceInstanceIDValue are compile errors. The PICO Spatial Adapter 6.1.0, part of every PICO Unity project in PICO Spatial and in PICO XR mode, still uses them in 3 editor files, so the project does not compile on Unity 6.6 (5 errors).",
+        "Apply patch: (1) embeds the Spatial Adapter into Packages/, (2) changes the 3 files with #if UNITY_6000_5_OR_NEWER (old code stays for 6.3), (3) removes the adapter's outdated ShaderGraph test folder, which does not compile when embedded.",
+        "The embedded adapter no longer receives PICO updates."
+    ],
+    "assets": []
+}

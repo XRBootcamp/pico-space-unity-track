@@ -1,0 +1,13 @@
+{
+  "name": "com.mixedworld.tutorialportal",
+  "displayName": "Tutorial Portal",
+  "version": "0.4.0",
+  "unity": "6000.0",
+  "description": "Start window for tutorial projects: welcome page, asset list with download/import status (Asset Store, UPM, direct file downloads), and a tab for the PICO Spatial Adapter patch for Unity 6000.5+ (e.g. 6.6). Editor-only.",
+  "dependencies": {
+    "com.mixedworld.spatialadapterpatch": "0.1.0"
+  },
+  "author": {
+    "name": "mixed.world"
+  }
+}

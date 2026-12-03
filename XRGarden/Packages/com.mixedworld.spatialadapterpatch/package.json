@@ -1,0 +1,10 @@
+{
+  "name": "com.mixedworld.spatialadapterpatch",
+  "displayName": "PICO Spatial Adapter Patch for Unity 6.6",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "One-click local patch that makes the PICO Spatial Adapter 6.1.0 compile on Unity 6000.5+ (e.g. 6.6): embeds the adapter, patches 3 editor files with #if UNITY_6000_5_OR_NEWER and deletes the outdated ShaderGraph test folder. Contains no PICO code. Editor-only, no dependencies.",
+  "author": {
+    "name": "mixed.world"
+  }
+}

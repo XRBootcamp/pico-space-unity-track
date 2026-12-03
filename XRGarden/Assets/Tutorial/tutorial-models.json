@@ -1,0 +1,347 @@
+{
+  "outputFolder": "Assets/TutorialModels",
+  "prefabFolder": "Assets/Tutorial/Models",
+  "models": [
+    {
+      "key": "PlanterBed",
+      "id": "campus-planter-box-10970a",
+      "rev": 1789502986,
+      "knobs": {
+        "sign": false
+      },
+      "scale": 0.75,
+      "remove": [
+        "foliage",
+        "cup",
+        "sleeve",
+        "signwood",
+        "lettering"
+      ],
+      "slots": [
+        "concrete",
+        "timber",
+        "bed"
+      ],
+      "note": "Raised bed for the Shared Space garden: shrubs, coffee cup and sign removed, soil ('bed') stays."
+    },
+    {
+      "key": "Seed",
+      "id": "pumpkin-crop-7de137",
+      "rev": 1787194706,
+      "knobs": {
+        "growth": "sown"
+      },
+      "scale": 0.3,
+      "slots": [
+        "soil"
+      ],
+      "note": "Stage 0 for every plant: a freshly sown earth mound (pumpkin crop at growth 'sown')."
+    },
+    {
+      "key": "Wildflower1",
+      "id": "wildflower-68d3a1",
+      "rev": 1787907801,
+      "knobs": {
+        "colorway": "poppy-red",
+        "stage": "bud",
+        "tallness": 0.6
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★ easy task, stage 1, small bud."
+    },
+    {
+      "key": "Wildflower2",
+      "id": "wildflower-68d3a1",
+      "rev": 1787907801,
+      "knobs": {
+        "colorway": "poppy-red",
+        "stage": "bud",
+        "tallness": 1.0
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★ easy task, stage 2, bud."
+    },
+    {
+      "key": "Wildflower3",
+      "id": "wildflower-68d3a1",
+      "rev": 1787907801,
+      "knobs": {
+        "colorway": "poppy-red",
+        "stage": "bloom",
+        "tallness": 1.0
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★ easy task, stage 3, bloom."
+    },
+    {
+      "key": "Wildflower4",
+      "id": "wildflower-68d3a1",
+      "rev": 1787907801,
+      "knobs": {
+        "colorway": "poppy-red",
+        "stage": "bloom",
+        "tallness": 1.15
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★ easy task, stage 4, tall bloom."
+    },
+    {
+      "key": "Wildflower5",
+      "id": "wildflower-68d3a1",
+      "rev": 1787907801,
+      "knobs": {
+        "colorway": "poppy-red",
+        "stage": "seed",
+        "tallness": 1.0
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★ easy task, stage 5, seed head."
+    },
+    {
+      "key": "Cornflower1",
+      "id": "wildflower-plant-cf4279",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "cornflower-blue",
+        "wear": "kept",
+        "stage": "bud",
+        "tallness": 0.6,
+        "sideBud": false
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★★ medium task, stage 1, small bud."
+    },
+    {
+      "key": "Cornflower2",
+      "id": "wildflower-plant-cf4279",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "cornflower-blue",
+        "wear": "kept",
+        "stage": "bud",
+        "tallness": 1.0,
+        "sideBud": false
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★★ medium task, stage 2, bud."
+    },
+    {
+      "key": "Cornflower3",
+      "id": "wildflower-plant-cf4279",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "cornflower-blue",
+        "wear": "kept",
+        "stage": "bloom",
+        "tallness": 1.0,
+        "sideBud": false
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★★ medium task, stage 3, bloom."
+    },
+    {
+      "key": "Cornflower4",
+      "id": "wildflower-plant-cf4279",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "cornflower-blue",
+        "wear": "kept",
+        "stage": "bloom",
+        "tallness": 1.0,
+        "sideBud": true
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★★ medium task, stage 4, bloom with side bud."
+    },
+    {
+      "key": "Cornflower5",
+      "id": "wildflower-plant-cf4279",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "cornflower-blue",
+        "wear": "kept",
+        "stage": "seed",
+        "tallness": 1.0,
+        "sideBud": false
+      },
+      "scale": 0.75,
+      "slots": [
+        "petal",
+        "disc",
+        "stem",
+        "leaf",
+        "calyx"
+      ],
+      "note": "★★ medium task, stage 5, seed head."
+    },
+    {
+      "key": "Sunflower1",
+      "id": "sunflower-80ce15",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "golden",
+        "growth": 0.0
+      },
+      "scale": 0.3,
+      "slots": [
+        "petal",
+        "petalDeep",
+        "disc",
+        "seed",
+        "calyx",
+        "stem",
+        "leaf",
+        "snow"
+      ],
+      "note": "★★★ hard task, stage 1, young stalk."
+    },
+    {
+      "key": "Sunflower2",
+      "id": "sunflower-80ce15",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "golden",
+        "growth": 0.35
+      },
+      "scale": 0.3,
+      "slots": [
+        "petal",
+        "petalDeep",
+        "disc",
+        "seed",
+        "calyx",
+        "stem",
+        "leaf",
+        "snow"
+      ],
+      "note": "★★★ hard task, stage 2, bud."
+    },
+    {
+      "key": "Sunflower3",
+      "id": "sunflower-80ce15",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "golden",
+        "growth": 0.6
+      },
+      "scale": 0.3,
+      "slots": [
+        "petal",
+        "petalDeep",
+        "disc",
+        "seed",
+        "calyx",
+        "stem",
+        "leaf",
+        "snow"
+      ],
+      "note": "★★★ hard task, stage 3, bud opening."
+    },
+    {
+      "key": "Sunflower4",
+      "id": "sunflower-80ce15",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "golden",
+        "growth": 1.0
+      },
+      "scale": 0.3,
+      "slots": [
+        "petal",
+        "petalDeep",
+        "disc",
+        "seed",
+        "calyx",
+        "stem",
+        "leaf",
+        "snow"
+      ],
+      "note": "★★★ hard task, stage 4, full bloom."
+    },
+    {
+      "key": "Sunflower5",
+      "id": "sunflower-80ce15",
+      "rev": 1787907803,
+      "knobs": {
+        "colorway": "golden",
+        "growth": 1.0,
+        "season": "autumn"
+      },
+      "scale": 0.3,
+      "slots": [
+        "petal",
+        "petalDeep",
+        "disc",
+        "seed",
+        "calyx",
+        "stem",
+        "leaf",
+        "snow"
+      ],
+      "note": "★★★ hard task, stage 5, seed head (autumn) - uses colours outside the slot palette, see XRGARDEN.md."
+    }
+  ]
+}

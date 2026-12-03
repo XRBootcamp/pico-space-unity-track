@@ -1,0 +1,14 @@
+{
+  "name": "com.mixedworld.tutorialmodels",
+  "displayName": "Tutorial Models",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Downloads the free polyfork.dev models a tutorial uses and converts them for PICO Spatial: one URP Lit material per colour slot instead of vertex colours, optional removal of colour slots, scale, and stable asset GUIDs so prefabs and scenes in the repository resolve after the import. The model list lives in Assets/Tutorial/tutorial-models.json. Editor-only.",
+  "dependencies": {
+    "dev.polyfork.unity-connector": "0.19.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "author": {
+    "name": "mixed.world"
+  }
+}
