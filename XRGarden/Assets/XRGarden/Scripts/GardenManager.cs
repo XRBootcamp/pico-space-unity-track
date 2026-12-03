@@ -1,0 +1,118 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace XRGarden
+{
+    /// <summary>
+    /// Shows the garden of <see cref="GardenCycle"/> in this scene. Every grid spot gets a place inside the
+    /// planter bed. The rules live in GardenCycle; this class only creates, updates and removes the plant visuals.
+    /// Visuals are created in Start/Update, never Awake – instantiating in Awake crashes PICO Spatial.
+    /// </summary>
+    public class GardenManager : MonoBehaviour
+    {
+        [Header("Plants")]
+        public List<PlantDefinition> plants = new List<PlantDefinition>();
+        [Tooltip("Stage 0 for every plant: the freshly sown seed mound.")]
+        public GameObject seedPrefab;
+        public float seedScale = 1f;
+
+        [Header("Spots")]
+        public int columns = 3;
+        public int rows = 4;
+        [Tooltip("Local XZ size of the planting area, centred on the plant parent.")]
+        public Vector2 bedSize = new Vector2(0.45f, 0.45f);
+        [Tooltip("Random offset of each spot, as a fraction of the spot spacing – the bed looks less like a grid.")]
+        [Range(0f, 0.45f)] public float jitter = 0.2f;
+
+        [Header("Container")]
+        [Tooltip("Parent for the plants; its origin is the centre of the soil surface. Defaults to this transform.")]
+        public Transform plantParent;
+
+        readonly Dictionary<GardenCycle.Plant, Plant> m_Visuals = new Dictionary<GardenCycle.Plant, Plant>();
+        GardenCycle m_Cycle;
+        bool m_Dirty;
+
+        void Start()
+        {
+            if (plantParent == null) plantParent = transform;
+            m_Cycle = GardenCycle.GetOrCreate(columns, rows);
+            m_Cycle.Changed += OnCycleChanged;
+            Sync();
+        }
+
+        void OnDestroy()
+        {
+            if (m_Cycle != null) m_Cycle.Changed -= OnCycleChanged;
+        }
+
+        void OnCycleChanged() => m_Dirty = true;
+
+        void Update()
+        {
+            if (!m_Dirty) return;
+            m_Dirty = false;
+            Sync();
+        }
+
+        void Sync()
+        {
+            foreach (var plant in m_Cycle.Plants)
+            {
+                if (!m_Visuals.TryGetValue(plant, out var visual))
+                {
+                    visual = CreateVisual(plant);
+                    if (visual == null) continue;
+                    m_Visuals[plant] = visual;
+                }
+                visual.SetStage(plant.stage);
+            }
+
+            foreach (var gone in m_Visuals.Keys.Where(p => !m_Cycle.Plants.Contains(p)).ToList())
+            {
+                Destroy(m_Visuals[gone].gameObject);
+                m_Visuals.Remove(gone);
+            }
+        }
+
+        Plant CreateVisual(GardenCycle.Plant plant)
+        {
+            var def = plants.Find(d => d.kind == plant.kind);
+            if (def == null)
+            {
+                Debug.LogWarning("[XRGarden] no models for " + plant.kind);
+                return null;
+            }
+
+            var prefabs = new GameObject[GardenCycle.SeedHeadStage + 1];
+            var scales = new float[prefabs.Length];
+            prefabs[GardenCycle.SeedStage] = seedPrefab;
+            scales[GardenCycle.SeedStage] = seedScale;
+            for (int stage = 1; stage < prefabs.Length; stage++)
+            {
+                prefabs[stage] = stage - 1 < def.stages.Length ? def.stages[stage - 1] : null;
+                scales[stage] = def.scale;
+            }
+
+            var go = new GameObject(plant.kind + "_" + plant.id);
+            go.transform.SetParent(plantParent, false);
+            go.transform.localPosition = SpotPosition(plant.spot);
+            go.transform.localRotation = Quaternion.Euler(0f, Random.Range(0f, 360f), 0f);
+            var visual = go.AddComponent<Plant>();
+            visual.Init(prefabs, scales);
+            return visual;
+        }
+
+        Vector3 SpotPosition(int spot)
+        {
+            int col = spot % columns, row = spot / columns;
+            var rng = new System.Random(spot * 7919 + 17); // same offset for a spot every time
+            float jx = ((float)rng.NextDouble() - 0.5f) * 2f * jitter;
+            float jz = ((float)rng.NextDouble() - 0.5f) * 2f * jitter;
+
+            float cellX = bedSize.x / columns, cellZ = bedSize.y / rows;
+            return new Vector3((col + 0.5f + jx) * cellX - bedSize.x * 0.5f, 0f,
+                               (row + 0.5f + jz) * cellZ - bedSize.y * 0.5f);
+        }
+    }
+}
