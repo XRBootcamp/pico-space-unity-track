@@ -38,7 +38,7 @@ namespace XRGarden
             if (plantParent == null) plantParent = transform;
             m_Cycle = GardenCycle.GetOrCreate(columns, rows);
             m_Cycle.Changed += OnCycleChanged;
-            Sync();
+            Sync(false); // the starter plants appear without animation
         }
 
         void OnDestroy()
@@ -46,16 +46,25 @@ namespace XRGarden
             if (m_Cycle != null) m_Cycle.Changed -= OnCycleChanged;
         }
 
+        /// <summary>One finished task with difficulty 1–3.</summary>
+        public void TaskDone(int difficulty) => m_Cycle?.TaskDone(difficulty);
+
+        [ContextMenu("Test: easy task (★)")] void TestEasy() => TaskDone(1);
+        [ContextMenu("Test: medium task (★★)")] void TestMedium() => TaskDone(2);
+        [ContextMenu("Test: hard task (★★★)")] void TestHard() => TaskDone(3);
+        [ContextMenu("Test: clear bed")] void TestClear() => m_Cycle?.Clear();
+        [ContextMenu("Clear saved garden")] void ClearSaved() => GardenCycle.DeleteSave();
+
         void OnCycleChanged() => m_Dirty = true;
 
         void Update()
         {
             if (!m_Dirty) return;
             m_Dirty = false;
-            Sync();
+            Sync(true);
         }
 
-        void Sync()
+        void Sync(bool animate)
         {
             foreach (var plant in m_Cycle.Plants)
             {
@@ -65,7 +74,7 @@ namespace XRGarden
                     if (visual == null) continue;
                     m_Visuals[plant] = visual;
                 }
-                visual.SetStage(plant.stage);
+                visual.SetStage(plant.stage, animate);
             }
 
             foreach (var gone in m_Visuals.Keys.Where(p => !m_Cycle.Plants.Contains(p)).ToList())
