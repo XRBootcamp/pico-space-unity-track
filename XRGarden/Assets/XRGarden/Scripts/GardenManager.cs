@@ -46,7 +46,7 @@ namespace XRGarden
             if (m_Cycle != null) m_Cycle.Changed -= OnCycleChanged;
         }
 
-        /// <summary>One finished task with difficulty 1–3.</summary>
+        /// <summary>One finished task with difficulty 1–3 (called by <see cref="GardenBridge"/>).</summary>
         public void TaskDone(int difficulty) => m_Cycle?.TaskDone(difficulty);
 
         [ContextMenu("Test: easy task (★)")] void TestEasy() => TaskDone(1);

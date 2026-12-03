@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged into the app manifest by Unity. Registers the TASK_DONE receiver (TaskDoneReceiver.java
+     in Assets/Plugins/Android). Kept out of the PICO-managed main manifest on purpose. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="mixed.world.xrgarden.ipc">
+    <application>
+        <receiver android:name="mixed.world.xrgarden.TaskDoneReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="mixed.world.xrgarden.TASK_DONE" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,4 +1,5 @@
-// Builds the XRGarden Shared Space scene: the planter bed with its planting spots and a header bar.
+// Builds the XRGarden Shared Space scene: the planter bed with its planting spots, a header bar and the bridge that
+// receives finished tasks from XRTodo.
 // The plant models come from the Tutorial Portal (Assets → Import); import them first.
 // Re-runnable: existing generated objects are replaced. Menu: XRGarden/...
 using System;
@@ -56,6 +57,7 @@ public static class XRGardenSceneBuilder
     {
         var scene = EditorSceneManager.OpenScene(SharedScenePath, OpenSceneMode.Single);
         DestroyIfExists("Garden");
+        DestroyIfExists("GardenBridge");
         DestroyIfExists("GardenUI");
         DestroyIfExists("EventSystem");
         EnsureMainCamera(new Vector3(0f, 0f, -1.5f));
@@ -87,6 +89,10 @@ public static class XRGardenSceneBuilder
             Def(PlantKind.Cornflower, 1f), // up to 0.32 m
             Def(PlantKind.Sunflower,  1f), // up to 0.54 m
         };
+
+        // Receives task-done broadcasts from other apps (name must match the UnitySendMessage target)
+        var bridge = new GameObject("GardenBridge").AddComponent<GardenBridge>();
+        bridge.garden = manager;
 
         // Tallest thing in the bed at scale 1: soil surface + the tallest plant model.
         float contentTop = soil.max.y;

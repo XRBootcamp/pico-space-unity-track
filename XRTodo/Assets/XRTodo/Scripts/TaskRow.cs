@@ -5,7 +5,7 @@ using ByteDance.PICO.SpatialAdapter.Component;
 
 namespace XRTodo
 {
-    /// <summary>One task card in the list. "Done" turns it green and reports it to the list.</summary>
+    /// <summary>One task card in the list. "Done" turns it green, reports it to the list and notifies XRGarden.</summary>
     public class TaskRow : MonoBehaviour
     {
         public SpatialAdapterNativeText titleText;
@@ -49,6 +49,7 @@ namespace XRTodo
             Debug.Log("[XRTodo] Done clicked: " + Title + " (already done=" + Done + ")");
             if (Done) return;
             ShowDone(DateTime.UtcNow.Ticks);
+            TaskBroadcaster.SendTaskDone(Id, Title, Difficulty);
             Completed?.Invoke(this);
         }
 

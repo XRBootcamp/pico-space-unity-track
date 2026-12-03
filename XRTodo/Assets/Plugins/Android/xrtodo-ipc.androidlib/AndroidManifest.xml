@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged into the app manifest by Unity. Package visibility (Android 11+) so XRTodo may send
+     explicit broadcasts to XRGarden. Kept out of the PICO-managed main manifest on purpose. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="mixed.world.xrtodo.ipc">
+    <queries>
+        <package android:name="mixed.world.xrgarden" />
+    </queries>
+</manifest>
